@@ -55,26 +55,6 @@ ul.forEach(tag => {
 })
 
 
-let isSending = false
-function sendingForm(form, resultFunc){
-    form.addEventListener('submit', async function (event){
-        event.preventDefault()
-        if(isSending == false){
-            isSending = true 
-            const response = await fetch(form.action, {
-                method: "POST",
-                headers: {
-                    "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
-                },
-                body: new FormData(form)
-            })
-            const data = await response.json()
-            resultFunc(data)
-            isSending = false
-        }
-    } )
-}
-
 sendingForm(RegisterForm, (data)=>{
     if (data.success){
         formWrapper.style.display = 'none';
@@ -145,3 +125,27 @@ for (let i = 0; i < codeInputList.length; i++) {
     });
 }
 
+let isSending = false
+
+function sendingForm(form, resultFunc){
+    form.addEventListener('submit', async function (event){
+        event.preventDefault()
+        if (isSending) return
+        isSending = true
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
+                },
+                body: new FormData(form)
+            })
+            const data = await response.json()
+            resultFunc(data)
+        } catch (e) {
+            console.error(e)
+        } finally {
+            isSending = false
+        }
+    })
+}
