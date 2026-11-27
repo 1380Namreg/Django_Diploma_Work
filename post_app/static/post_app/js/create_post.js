@@ -1,18 +1,18 @@
+// Відкриття/Закриття форми
 const postForm = document.querySelector('#createPostBG');
 const createPostButton = document.querySelector('#createPostButton');
 const closePostButton = document.querySelector('#closeCreatePostForm');
 
-
-createPostButton.addEventListener('click', ()=>{
+createPostButton.addEventListener('click', () => {
     postForm.classList.remove('hidden');
 })
 
-closePostButton.addEventListener('click',()=>{
+closePostButton.addEventListener('click', () => {
     postForm.classList.add('hidden');
 })
 
-postForm.addEventListener('click', (event) =>{
-    if (event.target == postForm){
+postForm.addEventListener('click', (event) => {
+    if (event.target == postForm) {
         postForm.classList.add('hidden');
     }
 })
@@ -20,38 +20,47 @@ postForm.addEventListener('click', (event) =>{
 // Ввімкнення, створення тегів
 const tagAddButton = document.getElementById("addTag")
 const newTagContainer = document.getElementById("newTagContainer")
-const tags = document.querySelectorAll(".tag-element")
+const tagsContainer = document.querySelector(".tags-container")
 const acceptTag = document.getElementById("acceptTag")
 const newTagInput = document.querySelector("#newTagInput")
 
-tags.forEach((tag)=> {
-    tag.addEventListener("click", ()=>{
-        tag.classList.toggle("active-tag")
-        tag.querySelector("input").checked = ! tag.querySelector("input").checked
-    })
+// Один обробник для всіх тегів (і старих, і нових)
+tagsContainer.addEventListener("click", (event) => {
+    const tag = event.target.closest(".tag-element")
+    if (!tag) return   // клік не по тегу (кнопки, поле нового тега)
+
+    const checkbox = tag.querySelector("input")
+    checkbox.checked = !checkbox.checked
+    tag.classList.toggle("active-tag", checkbox.checked)
 })
 
-tagAddButton.addEventListener("click", ()=>{
+tagAddButton.addEventListener("click", () => {
     tagAddButton.classList.add("hidden")
     newTagContainer.classList.remove("hidden")
 })
 
-acceptTag.addEventListener("click", ()=>{
-    if (newTagInput.value.trim() != "") {
+acceptTag.addEventListener("click", () => {
+    const name = newTagInput.value.trim()
+
+    if (name !== "") {
         const newTag = document.createElement("div")
-        newTag.classList.add("tag-element")
-        newTag.classList.add("active-tag")
-        newTag.innerHTML = `
-            <input type="checkbox" class="hidden" value = "${newTagInput.value.trim()}"  name="new_tags" checked>
-            <p>${newTagInput.value.trim()}</p>
-        `
-        newTag.addEventListener('click', ( ) =>{
-            newTag.classList.toggle("active-tag")
-            newTag.querySelector("input").checked = ! newTag.querySelector("input").checked
-        })
-        document.querySelector(".tags-container").insertBefore(newTag, newTagContainer)
-        newTagInput.value = ''
+        newTag.classList.add("tag-element", "active-tag")
+
+        const checkbox = document.createElement("input")
+        checkbox.type = "checkbox"
+        checkbox.classList.add("hidden")
+        checkbox.name = "new_tags"
+        checkbox.value = name
+        checkbox.checked = true
+
+        const text = document.createElement("p")
+        text.textContent = name
+
+        newTag.append(checkbox, text)
+        tagsContainer.insertBefore(newTag, newTagContainer)
+        newTagInput.value = ""
     }
+
     newTagContainer.classList.add("hidden")
     tagAddButton.classList.remove("hidden")
 })
@@ -61,61 +70,34 @@ acceptTag.addEventListener("click", ()=>{
 const addLink = document.getElementById("addLink")
 const removeLink = document.getElementById("removeLink")
 
-addLink.addEventListener("click", ()=>{
+addLink.addEventListener("click", () => {
     removeLink.classList.remove("hidden")
     const newLink = document.createElement("input")
     newLink.type = "url"
     newLink.name = "links"
     newLink.placeholder = "Введіть посилання"
-    
+
     document.querySelector(".links-container").insertBefore(newLink, addLink)
 })
 
-removeLink.addEventListener("click", ()=>{
+removeLink.addEventListener("click", () => {
     const links = document.querySelectorAll(".links-container input")
-    if (links.length <= 2){
+    if (links.length <= 2) {
         removeLink.classList.add("hidden")
     }
-    links[links.length -1].remove()
+    links[links.length - 1].remove()
 })
 
 // Відправка форми
 
-document.addEventListener("DOMContentLoaded", ()=>{
+document.addEventListener("DOMContentLoaded", () => {
     const createPostForm = document.querySelector('#createPostForm')
-    
-    sendingForm(createPostForm,async (data ) => {
-        
+
+    sendingForm(createPostForm, (data) => {
         if (data.success) {
             window.location.reload()
-
         } else {
             console.log(data.errors)
         }
     })
 })
-
-let isSending = false
-
-function sendingForm(form, resultFunc){
-    form.addEventListener('submit', async function (event){
-        event.preventDefault()
-        if (isSending) return
-        isSending = true
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                headers: {
-                    "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
-                },
-                body: new FormData(form)
-            })
-            const data = await response.json()
-            resultFunc(data)
-        } catch (e) {
-            console.error(e)
-        } finally {
-            isSending = false
-        }
-    })
-}
