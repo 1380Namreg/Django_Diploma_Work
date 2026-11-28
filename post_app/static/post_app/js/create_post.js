@@ -17,17 +17,17 @@ postForm.addEventListener('click', (event) => {
     }
 })
 
-// Ввімкнення, створення тегів
+
 const tagAddButton = document.getElementById("addTag")
 const newTagContainer = document.getElementById("newTagContainer")
 const tagsContainer = document.querySelector(".tags-container")
 const acceptTag = document.getElementById("acceptTag")
 const newTagInput = document.querySelector("#newTagInput")
 
-// Один обробник для всіх тегів (і старих, і нових)
+
 tagsContainer.addEventListener("click", (event) => {
     const tag = event.target.closest(".tag-element")
-    if (!tag) return   // клік не по тегу (кнопки, поле нового тега)
+    if (!tag) return  
 
     const checkbox = tag.querySelector("input")
     checkbox.checked = !checkbox.checked
@@ -90,10 +90,12 @@ removeLink.addEventListener("click", () => {
 
 // Відправка форми
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", ()=>{
     const createPostForm = document.querySelector('#createPostForm')
-
+    
     sendingForm(createPostForm, (data) => {
+        console.log(data);
+        
         if (data.success) {
             window.location.reload()
         } else {
@@ -101,3 +103,45 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     })
 })
+const imageInput = document.querySelector("#ImageInput")
+const imageButton = document.querySelector("#addImage")
+const imageContainer = document.querySelector(".image-container")
+
+let listFiles = new DataTransfer()
+imageButton.addEventListener("click", ()=>{
+    imageInput.click()
+})
+
+imageInput.addEventListener("change", ()=>{
+    for (const file of imageInput.files){
+        listFiles.items.add(file)
+    }
+    imageInput.files = listFiles.files
+    displayImages()
+})
+
+function displayImages(){
+    imageContainer.innerHTML = "";
+    Array.from(listFiles.files).forEach((file, index)=>{
+        const container = document.createElement("div")
+        container.classList.add("image")
+
+        const image = document.createElement("img")
+        image.src = URL.createObjectURL(file)
+        image.classList.add('image')
+
+        const deleteBtn = document.createElement("button")
+        deleteBtn.type = "button"
+        deleteBtn.classList.add('delete_button')
+        deleteBtn.innerHTML = '<img src="/static/user_app/media/img/Property 1=trash.svg" alt="Delete" styles=""  width: 3vw aspect-ratio: 1 /1>'
+        deleteBtn.addEventListener("click", ()=>{
+            listFiles.items.remove(index)
+            imageInput.files = listFiles.files
+            displayImages() 
+        })
+
+        container.appendChild(image)
+        container.appendChild(deleteBtn)
+        imageContainer.appendChild(container)
+    })
+}

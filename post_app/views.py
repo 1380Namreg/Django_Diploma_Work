@@ -16,7 +16,7 @@ class LogoutView(View):
 
 
 class CreatePostView(LoginRequiredMixin, CreateView):
-    model = Post
+    template_name = 'post_app/create_post.html'
     form_class = PostForm
     http_method_names = ["post"]
 
@@ -27,7 +27,8 @@ class CreatePostView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         self.object = form.save()
-        return JsonResponse({"success": True})
+        return JsonResponse({"success": True}) 
+        
 
     def form_invalid(self, form):
         errors = {field: list(msgs) for field, msgs in form.errors.items()}

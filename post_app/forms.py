@@ -10,12 +10,19 @@ MAX_COMPRESSED_IMAGE_SIZE = 5 * 1024 * 1024
 class PostForm(forms.ModelForm):
     tags = forms.ModelMultipleChoiceField(queryset=Tag.objects.all(), required=False)
     new_tags = forms.CharField(required=False)
-    links = forms.CharField(required=False)
+    links = forms.CharField(
+        required=False,
+        label = "Посилання"
+        )
     images = forms.ImageField(required=False)
     
     class Meta:
         model = Post
         fields = ['title', 'topic', 'content']
+        label = {
+            "title": "Назва публікації",
+            "topic": "Тема публікації",
+        }
         
     def __init__(self, *args, author=None, **kwargs):
         super().__init__(*args, **kwargs)

@@ -4,8 +4,15 @@
     <form id="createPostForm" action = "{% url 'create_post' %}" method = "post" enctype="multipart/form-data">
         {% csrf_token %}
         <button type="button" id = "closeCreatePostForm">x</button>
-        <input type="text" name = "title" placeholder = 'Введіть заголовок' required>
-        <input type="text" name = "topic" placeholder = 'Введіть тему' required>
+        <h1 id = "titleOfCreatio">Створення публікації</h1>
+        <div class = "inputContainer">
+            <label for="titleInput">Назва публікації</label>
+            <input type="text" name = "title" placeholder = 'Введіть заголовок' id = "titleInput" required>
+        </div>
+        <div class = "inputContainer">
+            <label for="topicInput">Тема публікації</label>
+            <input type="text" name = "topic" placeholder = 'Введіть тему' id = "topicInput" required>
+        </div>
         <div class="tags-container">
             {% for tag in tags %}
                 <div class = "tag-element">
@@ -21,14 +28,18 @@
         </div>
         <textarea name="content" placeholder="Введіть опис"></textarea>
         <div class='links-container'>
-            <p>посилання</p>
-            <input type='url' name='links' placeholder='Введіть посилання'>
+            <div class = "inputContainer">
+                <label id = "urlLabel" for="urlInput">Посилання</label>
+                <input id = "urlInput" type='url' name='links' placeholder='Введіть посилання'>
+            </div>
             <button type="button" id="addLink">+</button>
             <button type="button" class='hidden' id="removeLink">x</button>
         </div>
-        <div class="image-container"></div>
+        <div class="image-container">
+            
+        </div>
         
-        <input type='file' name="images" id="ImageInput" class="nothidden" multiple accept="images/*">
+        <input type='file' name="images" id="ImageInput" class="hidden" multiple accept="image/*">
         <button type="button" id = "addImage">Додати зображення</button>
         <button type="submit" id = "createPostButton1">Створити</button>
         

@@ -15,10 +15,15 @@ const codeInput5 = document.getElementById("id_code5");
 const codeInput6 = document.getElementById("id_code6");
 const dataError = document.querySelector("#dataError")
 const hidden = document.querySelectorAll(".hidden") !== null
-
+const email = document.getElementById("email");
+const password1 = document.getElementById("password1");
+const password2 = document.getElementById("password2");
+const password = document.getElementById("password");
+const username = document.getElementById("username");
 hidden.hidden = true;
 
 codeInputList = [codeInput1, codeInput2, codeInput3, codeInput4, codeInput5, codeInput6]
+formInputList = [password , password1,password2, username, email]
 
 formWrapper.style.display  = 'flex';
 BlockVerificateForm.style.display ='none' ;
@@ -71,21 +76,21 @@ sendingForm(RegisterForm, (data)=>{
     }
 })
 
-sendingForm(VerificateForm, (data)=>{
-    if (data.success){
+sendingForm(VerificateForm, (data) => {
+    if (data.success) {
         formWrapper.style.display = 'flex';
         BlockVerificateForm.style.display = 'none';
-        show(false)
-    }
-    else{
-        if (dataError.textContent.trim() === ''){
-        dataError.hidden = false;
-        Object.values(data.errors).forEach(messages => {
-        dataError.append(messages.join(', '));
-        });
+        show(false);
+
+    } else {
+        if (dataError.textContent.trim() === '') {
+            dataError.hidden = false;
+            Object.values(data.errors).forEach(messages => {
+                dataError.append(messages.join(', '));
+            });
         }
     }
-})
+});
 
 sendingForm(LoginForm, (data)=>{
     if (data.success){
@@ -130,22 +135,20 @@ let isSending = false
 function sendingForm(form, resultFunc){
     form.addEventListener('submit', async function (event){
         event.preventDefault()
-        if (isSending) return
-        isSending = true
-        try {
+        if(isSending == false){
+            const formData = new FormData(form)
+            isSending = true 
             const response = await fetch(form.action, {
                 method: "POST",
                 headers: {
                     "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
                 },
-                body: new FormData(form)
+                body: formData
             })
             const data = await response.json()
             resultFunc(data)
-        } catch (e) {
-            console.error(e)
-        } finally {
             isSending = false
         }
-    })
+    } )
 }
+
