@@ -11,11 +11,14 @@
 <body>
     <nav id="header">
         <a href="/" id="home_link">
-             <img src="{% static 'user_app/media/img/Logo.png' %}" id="Logo">
+             <img src="{% static 'user_app/media/img/logo.svg' %}" id="Logo">
         </a>
     </nav>
     {% block content %}
     {% endblock %}
+
+    <script src="{% static 'js/form.js' %}"></script>
+
     {% block scripts %}
     {% endblock %}
 </body>

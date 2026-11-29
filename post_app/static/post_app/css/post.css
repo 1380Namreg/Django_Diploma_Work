@@ -161,6 +161,15 @@ body.modal-open {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    /* width: 54dvw; */
+}
+
+#createPostForm textarea{
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  overflow-y: auto;
 }
 
 #closeCreatePostForm {
@@ -185,9 +194,9 @@ body.modal-open {
     display: inline-flex;
     align-items: center;
     padding: 6px 14px;
-    border: 1px solid #ccc;
-    border-radius: 999px;         
-    background-color: #f2f2f2;
+    border: 1px solid #E9E5EE;
+    border-radius: 6px;         
+    background-color: #E9E5EE;
     color: #333;
     cursor: pointer;
     user-select: none;            
@@ -201,13 +210,13 @@ body.modal-open {
 }
 
 .tag-element:hover {
-    border-color: #4a90e2;
+    border-color: #543C52;
 }
 
 /* вибраний тег */
 .tag-element.active-tag {
-    background-color: #4a90e2;
-    border-color: #4a90e2;
+    background-color: #543C52;
+    border-color: #543C52;
     color: #fff;
 }
 
@@ -303,6 +312,8 @@ body.modal-open {
   border-width: 1px;
   border-style: solid;
   border-radius: 10px;
+  height: 42px;
+  width: 343px;
 }
 
 #topicInput{
@@ -311,6 +322,8 @@ body.modal-open {
   border-width: 1px;
   border-style: solid;
   border-radius: 10px;
+  height: 42px;
+  width: 343px;
 }
 
 #urlInput{
@@ -319,4 +332,8 @@ body.modal-open {
   border-width: 1px;
   border-style: solid;
   border-radius: 10px;
+  height: 42px;
+  width: 343px;
 }
+
+

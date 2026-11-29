@@ -2,6 +2,8 @@
 const postForm = document.querySelector('#createPostBG');
 const createPostButton = document.querySelector('#createPostButton');
 const closePostButton = document.querySelector('#closeCreatePostForm');
+const postsInputs = document.querySelectorAll(".PostsInputs")
+const textreaPosts = document.querySelector("#textareaOfPosts")
 
 createPostButton.addEventListener('click', () => {
     postForm.classList.remove('hidden');
@@ -9,6 +11,10 @@ createPostButton.addEventListener('click', () => {
 
 closePostButton.addEventListener('click', () => {
     postForm.classList.add('hidden');
+    postsInputs.forEach((el)=>{
+        el.value = "";
+    })
+    textreaPosts.value = "";
 })
 
 postForm.addEventListener('click', (event) => {
@@ -76,6 +82,7 @@ addLink.addEventListener("click", () => {
     newLink.type = "url"
     newLink.name = "links"
     newLink.placeholder = "Введіть посилання"
+    newLink.id = "urlInput"
 
     document.querySelector(".links-container").insertBefore(newLink, addLink)
 })
@@ -139,6 +146,13 @@ function displayImages(){
             imageInput.files = listFiles.files
             displayImages() 
         })
+
+        closePostButton.addEventListener('click', () => {
+            image.remove();
+            deleteBtn.remove();
+            imageContainer.remove();
+        });
+
 
         container.appendChild(image)
         container.appendChild(deleteBtn)
