@@ -1,4 +1,3 @@
-// Відкриття/Закриття форми
 const postForm = document.querySelector('#createPostBG');
 const createPostButton = document.querySelector('#createPostButton');
 const closePostButton = document.querySelector('#closeCreatePostForm');
@@ -9,6 +8,7 @@ createPostButton.addEventListener('click', () => {
     postForm.classList.remove('hidden');
 })
 
+// Відкриття/Закриття форми
 closePostButton.addEventListener('click', () => {
     postForm.classList.add('hidden');
     postsInputs.forEach((el)=>{
@@ -75,18 +75,22 @@ acceptTag.addEventListener("click", () => {
 
 const addLink = document.getElementById("addLink")
 const removeLink = document.getElementById("removeLink")
+const MaxLinks = 5;
 
 addLink.addEventListener("click", () => {
+    addLink.classList.remove("hidden")
+    const countOfLinks = document.querySelectorAll(".links-container input").length
+    if(MaxLinks <= countOfLinks)
+        return
     removeLink.classList.remove("hidden")
     const newLink = document.createElement("input")
     newLink.type = "url"
     newLink.name = "links"
     newLink.placeholder = "Введіть посилання"
-    newLink.id = "urlInput"
-
+    newLink.classList.add("urlInput")
     document.querySelector(".links-container").insertBefore(newLink, addLink)
 })
-
+ 
 removeLink.addEventListener("click", () => {
     const links = document.querySelectorAll(".links-container input")
     if (links.length <= 2) {
@@ -136,26 +140,48 @@ function displayImages(){
         const image = document.createElement("img")
         image.src = URL.createObjectURL(file)
         image.classList.add('image')
+        image.draggable = true;
 
         const deleteBtn = document.createElement("button")
         deleteBtn.type = "button"
         deleteBtn.classList.add('delete_button')
-        deleteBtn.innerHTML = '<img src="/static/user_app/media/img/Property 1=trash.svg" alt="Delete" styles=""  width: 3vw aspect-ratio: 1 /1>'
+        deleteBtn.innerHTML = '<img src="/static/user_app/media/img/Property 1=trash.svg" alt="Delete" class="delete_icon">'
         deleteBtn.addEventListener("click", ()=>{
             listFiles.items.remove(index)
             imageInput.files = listFiles.files
             displayImages() 
         })
 
-        closePostButton.addEventListener('click', () => {
-            image.remove();
-            deleteBtn.remove();
-            imageContainer.remove();
-        });
+
 
 
         container.appendChild(image)
-        container.appendChild(deleteBtn)
+        container.appendChild(deleteBtn)   
         imageContainer.appendChild(container)
+        
     })
-}
+};
+
+// function displayImages(){
+//     imageContainer.innerHTML = "";
+//     Array.from(listFiles.files).forEach((file, index)=>{
+//         const container = document.createElement("div")
+//         container.classList.add("image")
+
+//         const image = document.createElement("img")
+//         image.src = URL.createObjectURL(file)
+
+//         const deleteBtn = document.createElement("button")
+//         deleteBtn.type = "button"
+//         deleteBtn.textContent = "🗑️"
+//         deleteBtn.addEventListener("click", ()=>{
+//             listFiles.items.remove(index)
+//             imageInput.files = listFiles.files
+//             displayImages() 
+//         })
+
+//         container.appendChild(image)
+//         container.appendChild(deleteBtn)
+//         imageContainer.appendChild(container)
+//     })
+// }

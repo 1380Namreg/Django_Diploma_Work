@@ -213,7 +213,7 @@ body.modal-open {
     border-color: #543C52;
 }
 
-/* вибраний тег */
+
 .tag-element.active-tag {
     background-color: #543C52;
     border-color: #543C52;
@@ -229,7 +229,7 @@ body.modal-open {
     cursor: pointer;
 }
 
-/* поле нового тега */
+
 #newTagContainer {
     display: flex;
     gap: 6px;
@@ -246,18 +246,43 @@ body.modal-open {
     background-color: white;
 }
 
+.image-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+
+}
+
+
+
+.image {
+  width: 218px;
+  height: 265px;
+  object-fit: contain;
+    position: relative;
+
+
+}
+
 .delete_button {
-  width: 3vw;
-  height: 3vw; 
+  position: absolute;
+  top: 4px;
+
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  z-index: 1;
 }
 
-.delete_button *{
-  width: 3vw;
-  aspect-ratio: 1 /1;
-  
+.delete_icon{
+  object-fit: contain;
   
 }
-
 #Logo {
   height: 2.171875vh;
 }
@@ -278,16 +303,6 @@ body.modal-open {
 
 
 
-.image{
-  width: 50px;
-    height: 50px;
-    object-fit: contain;
-}
-
-.image-container{
-  display: flex;
-  flex-direction: row;
-}
 
 #titleOfCreation{
   font-weight: 500;
@@ -336,4 +351,13 @@ body.modal-open {
   width: 343px;
 }
 
+.urlInput{
+  font-weight: 400;
+  border-color: #81818D;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 10px;
+  height: 42px;
+  width: 343px;
+}
 
