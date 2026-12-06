@@ -1,7 +1,7 @@
 {% extends "base_post.html"%}
 {% load static %}
 {% block user_content %}
-<div id='profile_info'>
+<div id='profile_info' class='card'>
     <div id='profile'>
     <img src="{% static 'user_app/media/img/Size=L.png' %}" id="avatar">
     <h2 id='name'>Lina Li</h2>
@@ -29,8 +29,10 @@
 
     <div class="card">
         <h1>Posts</h1>
-        <input type="text">
-        <button id = 'createPostButton'>Create post</button>
+        <div id="createPostContainer">
+            <input type="text" id = "inputBeforeCreatePost" class="PostsInputs">
+            <button id = 'createPostButton'><img src="{% static 'user_app/media/img/Button (1).svg' %}" alt=""></button>
+            </div>
     </div>
     
     {% include 'post_app/create_post.html' %}
@@ -41,4 +43,12 @@
 {% endblock %}
 
 {% block scripts %}
+<script>
+    const first = document.getElementById('inputBeforeCreatePost');
+    const second = document.getElementById('titleInput')
+    
+    first.addEventListener('input', function () {
+    second.value = first.value;
+  });
+</script>
 {% endblock %}  

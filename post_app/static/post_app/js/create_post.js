@@ -131,36 +131,65 @@ imageInput.addEventListener("change", ()=>{
     displayImages()
 })
 
-function displayImages(){
+
+function displayImages() {
     imageContainer.innerHTML = "";
-    Array.from(listFiles.files).forEach((file, index)=>{
-        const container = document.createElement("div")
-        container.classList.add("image")
 
-        const image = document.createElement("img")
-        image.src = URL.createObjectURL(file)
-        image.classList.add('image')
-        image.draggable = true;
+    Array.from(listFiles.files).forEach((file, index) => {
+        const container = document.createElement("div");
+        container.classList.add("imageWrapper");
+        container.draggable = true;
 
-        const deleteBtn = document.createElement("button")
-        deleteBtn.type = "button"
-        deleteBtn.classList.add('delete_button')
-        deleteBtn.innerHTML = '<img src="/static/user_app/media/img/Property 1=trash.svg" alt="Delete" class="delete_icon">'
-        deleteBtn.addEventListener("click", ()=>{
-            listFiles.items.remove(index)
-            imageInput.files = listFiles.files
-            displayImages() 
-        })
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.classList.add("image");
 
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.classList.add("delete_button");
+        deleteBtn.innerHTML = '<img src="/static/user_app/media/img/Property 1=trash.svg" alt="Delete" class="delete_icon">';
 
+        deleteBtn.addEventListener("click", () => {
+            listFiles.items.remove(index);
+            imageInput.files = listFiles.files;
+            displayImages();
+        });
 
+        container.addEventListener("dragstart", () => {
+            dragged = container;
+            container.classList.add("dragging");
+        });
 
-        container.appendChild(image)
-        container.appendChild(deleteBtn)   
-        imageContainer.appendChild(container)
         
-    })
-};
+        container.addEventListener("dragover", (e) => {
+            e.preventDefault();
+        });
+
+        container.addEventListener("dragend", () => {
+            container.classList.remove("dragging");
+            dragged = null;
+        });
+        
+        container.addEventListener("drop", (e) => {
+            e.preventDefault();
+
+
+
+            const rect = container.getBoundingClientRect();
+            const after = e.clientX > rect.left + rect.width / 2;
+
+            if (after) {
+                imageContainer.insertBefore(dragged, container.nextSibling);
+            } else {
+                imageContainer.insertBefore(dragged, container);
+            }
+        });
+
+        container.append(image, deleteBtn);
+        imageContainer.appendChild(container);
+    });
+}
+
 
 // function displayImages(){
 //     imageContainer.innerHTML = "";

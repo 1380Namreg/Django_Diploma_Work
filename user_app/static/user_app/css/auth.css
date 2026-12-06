@@ -150,12 +150,11 @@ body {
   flex-direction: row;
   background: white;
   position: absolute;
-  top: 0%;
-  left: 0%;
-  right: 0%;
+
   height: 8.59375vh;
   width:100%;
   align-items:center;
+
 }
 
 #home_link{
