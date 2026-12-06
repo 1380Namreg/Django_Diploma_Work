@@ -30,7 +30,7 @@ body {
   background: rgba(233, 229, 238, 1);
   font-family: "GT Walsheim Pro", sans-serif;
 }
-top
+
 .hidden{
   visibility: hidden
 }
@@ -154,7 +154,7 @@ body.modal-open {
     position: relative;
     background: #fff;
     width: 100%;
-    max-width: 520px;
+    max-width: clamp(320px, 55vw, 773px);
     max-height: 90vh;
     overflow-y: auto;
     padding: 24px;
@@ -166,8 +166,8 @@ body.modal-open {
 }
 
 #createPostForm textarea{
-  width: 80%;
-  max-width: 80%;
+  width: 100%;
+  /* max-width: 100%; */
   min-height: 126px;
   box-sizing: border-box;
   resize: vertical;
@@ -264,7 +264,8 @@ body.modal-open {
   flex-wrap: wrap;
   gap: 8px; */
   display: grid;
-
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
 }
 
 .image {
@@ -275,10 +276,13 @@ body.modal-open {
 
 .imageWrapper{
   position: relative;
-  height: 327px;
+  height: 265px;
+  grid-column: 2 span;
 }
 
-
+.imageWrapper:nth-child(5n+4), .imageWrapper:nth-child(5n+5){
+  grid-column: 3 span;
+}
 
 
 
@@ -349,7 +353,7 @@ body.modal-open {
   height: 40px;
   border: none;
   cursor: pointer;
-  border-radius: 50%;         
+  border-radius: 50%;       
 }
 
 #createPostButton1{
