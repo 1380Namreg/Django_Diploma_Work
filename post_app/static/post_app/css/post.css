@@ -24,6 +24,7 @@
 }
 
 
+
 body {
   margin: 0;
   overflow: hidden;
@@ -163,6 +164,7 @@ body.modal-open {
     flex-direction: column;
     gap: 12px;
     /* width: 54dvw; */
+      scrollbar-width: none;
 }
 
 #createPostForm textarea{
@@ -259,10 +261,6 @@ body.modal-open {
 }
 
 .image-container {
-  /* display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 8px; */
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 16px;
@@ -285,17 +283,11 @@ body.modal-open {
 }
 
 
+#loadPostLine{
+  height: 5px;
+  background: #ff0303;
+}
 
-/* 
-
-.image {
-  width: 218px;
-  height: 265px;
-  object-fit: cover;
-    position: relative;
-
-
-} */
 
 #img {
   width: 218px;
@@ -321,14 +313,26 @@ body.modal-open {
 }
 
 #div{
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  right: 60px;
-  bottom: 10px;
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+gap: 10px;
+width: 98%;
+
 }
+
+
+/* 
+Main Values
+
+• flex-start / start (default): Packs items tightly against the start edge of the container.
+• flex-end / end: Packs items tightly against the end edge of the container.
+• center: Groups items in the middle with equal free space on both sides.
+• space-between: Puts the first item at the start edge and the last item at the end edge, spreading the remaining items out with equal space between them.
+• space-around: Gives every item equal space on both sides, so outer edges get half as much space as the gaps between items.
+• space-evenly: Makes every gap—between items and between items and the container edges—the exact same size.
+• stretch: Stretches auto-sized items to fill the space along the axis (in flex containers, this usually acts like flex-start unless flex-grow or sizing is used) */
+
 #addImage , #createPostButton1 ,#createPostButton{
     border: none;
   cursor: pointer;
@@ -357,7 +361,7 @@ body.modal-open {
 }
 
 #createPostButton1{
-  width: 100px;
+
   height: 40px;
       border: none;
   cursor: pointer;

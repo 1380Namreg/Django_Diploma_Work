@@ -34,21 +34,23 @@
             <button id = 'createPostButton'><img src="{% static 'user_app/media/img/Button (1).svg' %}" alt=""></button>
             </div>
     </div>
+    <div id="postList">
+        {% include 'post_app/post_list.html' %}
+
+            <div id="loadPostLine" style="height: 5px; background: #ff0303;">
+
+            </div>
+    </div>
+        
     
     {% include 'post_app/create_post.html' %}
 
 {% endblock %}
 {% block links %}
-<link rel="stylesheet" href="{% static 'post_app/css/post.css'%}">
+    <link rel="stylesheet" href="{% static 'post_app/css/post.css' %}">
 {% endblock %}
 
 {% block scripts %}
-<script>
-    const first = document.getElementById('inputBeforeCreatePost');
-    const second = document.getElementById('titleInput')
-    
-    first.addEventListener('input', function () {
-    second.value = first.value;
-  });
-</script>
-{% endblock %}  
+    <script src="{% static 'post_app/js/create_post.js'%}"></script>
+    <script src="{% static 'post_app/js/load_posts.js'%}"></script>
+{% endblock %}
