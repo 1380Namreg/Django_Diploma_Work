@@ -41,7 +41,7 @@ class PostView(ListView):
     model = Post
     context_object_name = "posts"
     paginate_by = 10
-
+    test = "test"
     def get_context_data(self):
         context = super().get_context_data()
         context['tags'] = Tag.objects.all()[:10]
@@ -55,9 +55,45 @@ class PostView(ListView):
 
             if int(page_number) > paginator.num_pages:
                 return JsonResponse({"success": False})
-            
+            test = self.test
+            t = test
             post_list = paginator.get_page(page_number)
-            html = render_to_string(template_name = "post_app/post_list.html", context={"posts": post_list}, request = request)
+            html = render_to_string(template_name = "post_app/post_list.html", context={"posts": post_list, "test": t}, request = request)
+
+            print("gagggg")
+            print(html)
+
+            return JsonResponse({
+                "success": True,
+                "html": html
+            })
+
+
+        return super().get(request, *args, **kwargs)
+
+class UserPostView(ListView):
+    template_name = 'post_app/my_posts.html'
+    model = Post
+    context_object_name = "posts"
+    paginate_by = 10
+    test = "test"
+    def get_context_data(self):
+        context = super().get_context_data()
+        context['tags'] = Tag.objects.all()[:10]
+        return context
+    
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            page_number = request.GET.get("page", 1)
+            posts = Post.objects.all().filter(author=request.user)
+            paginator = Paginator(posts, self.paginate_by)
+
+            if int(page_number) > paginator.num_pages:
+                return JsonResponse({"success": False})
+            test = self.test
+            t = test
+            post_list = paginator.get_page(page_number)
+            html = render_to_string(template_name = "post_app/post_list.html", context={"posts": post_list, "test": t}, request = request)
 
             print("gagggg")
             print(html)
